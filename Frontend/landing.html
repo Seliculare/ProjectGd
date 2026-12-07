@@ -1,0 +1,90 @@
+<!DOCTYPE html> 
+<html>
+	<head>
+		<title>Landing Page</title>
+		<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="logo/logo.css">
+		<link rel="stylesheet" href="landing.css">
+	</head>
+	<body>
+	<div class="container">
+		<nav>
+			<div class="logoDiv"></div>
+			<button class="account">
+    		<span class="modeIndicator"></span>
+    		<span class="modeButton active">Register</span>
+    		<span class="modeButton">Login</span>
+			</button>
+		</nav>
+		<div class="hero">
+			<p>&#128964 A COMMUNITY FOR EVERY PLAYER &#128964</p>
+			<h1>START SMALL</h1>
+			<h2>DREAM BIG</h2>
+		</div>
+		<div class="page">
+			<div class="loaded">
+				<p>Create your account</p>
+				<div class="titleLine"></div>
+				<div class="icon">
+					<img src="images/user.png">
+				</div>
+				<input id="registerName" type="text" placeholder="Name">
+				<div class="icon">
+					<img src="images/mail.svg">
+				</div>
+				<input id="registerMail" type="text" placeholder="E-mail">
+				<div class="icon">
+					<img src="images/lock.png">
+				</div>
+				<input id="registerPass" type="password" placeholder="Password">
+				<div class="passwordRules">
+					<img src="images/rules.svg" alt="Password rules">
+					<div class="passwordTooltip">
+        		<ul>
+							<li>At least one digit</li>
+							<li>At least one uppercase letter</li>
+							<li>At least one special character</li>
+							<li>Minimum 8 characters</li>
+						</ul>
+    			</div>
+				</div>
+				<button id="registerB">Register</button>
+			</div>
+			<div id="forIncorrect" class="hidden loaded">
+				<p>Load your account</p>
+				<div class="titleLine"></div>
+				<div class="icon">
+					<img src="images/user.png">
+				</div>
+				<input id="loginName" type="text" placeholder="Name">
+				<div class="icon">
+					<img src="images/lock.png">
+				</div>
+				<input id="loginPass" type="password" placeholder="Password">
+				<button id="loginB">Login</button>
+			</div>
+		</div>
+		<div class="feature">
+			<div class="card">
+				<p><img src="images/trophy.svg"><br>
+				RANKED LEVELS<br>
+				<span>Earn points.</span></p>
+			</div>
+			<div class="card">
+				<p><img src="images/useralt.svg"><br>
+					PLAYER PROFILES<br>
+					<span>Show your progress.</span>
+				</p>
+			</div>
+			<div class="card">
+				<p><img src="images/community.svg"><br>
+					COMMUNITY<br>
+					<span>Compete together.</span>
+				</p>
+			</div>
+		</div>
+	</div>
+	</body>
+	<script type="module" src="./logo/logo.js"></script>
+	<script type="module" src="landing.js"></script>
+</html>

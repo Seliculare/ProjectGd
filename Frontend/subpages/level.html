@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="level.css">
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="../logo/logo.css">
+  <title>Level page</title>
+</head>
+<body>
+  <div class="container">
+    <nav class="taskBar navbar"></nav>
+      <div class="page">
+        <div class="level">
+          <div class="header">
+            <p>LEVEL DATABASE</p>
+            <button id="favorite"><img src="../images/heart.svg"></button>
+          </div>
+          <div class="title">
+            <h1 id="levelName"></h1>
+            <p>by Onilink</p>
+            <h2 id="levelDifficulty">Extreme Demon</h2>
+          </div>
+          <div class="video"></div>
+          <div class="information">
+            <div id="points" class="piece"></div>
+            <div id="victors" class="piece"><div>Victors:<span>3</span></div></div>
+            <div id="date" class="piece">Added on:<span>2026-11-12</span></div>
+          </div>
+        </div>
+        <div class="commentsBox">
+          <div class="commentsTitle">
+            <h2>
+              <img src="../images/bubble.svg"> Comments 
+              <span id="commentCount">(24)</span>
+            </h2>
+            <select id="filterComments">
+              <option>Newest</option>
+              <option>Most liked</option>
+              <option>Oldest</option>
+            </select>
+          </div>
+          <div class="commentsSubtitle">
+            <p>Community discussion</p> 
+            <button id="unwrapComments">
+              <img src="../images/downarrow.svg">
+            </button>
+          </div>
+          <div class="division"></div>
+          <div class="commentList">
+            <div class="parentComment comment">
+              <div class="commentHeader">
+                <div class="commentPlayer">
+                  <div class="avatarBox"><img src="../images/user.png"></div>
+                  <h3>Player123</h3>
+                </div>
+                <div class="commentEdit">
+                  <p>2h ago</p>
+                  <div class="commentActions">
+                    <button class="menuDrop">⋮</button>
+                    <div class="actionMenu">
+                      <button><img src="../images/pencil.svg"> Edit</button>
+                      <div class="division"></div>
+                      <button id="deleteComment">Delete</button>
+                    </div>
+                </div>
+                </div>
+              </div>
+              <div class="commentContent">
+                <p>This is hard! aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+              </div>
+              <div class="commentButtons">
+                <button>
+                  <img src="../images/thumbup.svg"> 
+                  <span> 12</span>
+                </button>
+                <button>
+                  <img src="../images/thumbdown.svg">
+                  <span> 2</span>
+                </button>
+                <button>Reply</button>
+              </div>
+            </div>
+            <div class="childrenComment comment">
+              <div class="commentHeader">
+                <div class="commentPlayer">
+                  <div class="avatarBox"><img src="../images/user.png"></div>
+                  <h3>Player123</h3>
+                </div>
+                <p>2h ago</p>
+              </div>
+              <div class="commentContent">This is hard!</div>
+              <div class="commentButtons">
+                <button>
+                  <img src="../images/thumbup.svg"> 
+                  <span> 12</span>
+                </button>
+                <button>
+                  <img src="../images/thumbdown.svg">
+                  <span> 2</span>
+                </button>
+                <button>Reply</button>
+              </div>
+            </div>
+          </div>
+          <div class="commentInput">
+            <div class="inputTitle">
+              <div class="respondingBox">
+                <h2>Share your opinion!</h2>
+              </div>
+            </div>
+            <div class="inputDivision"></div>
+            <textarea placeholder="Type your comment..." id="inputComment"></textarea>
+            <button id="postComment">Post comment</button>
+          </div>
+          <div class="commentError hidden">Your comment should be at least 10 characters long!</div>
+        </div>
+        <div class="positionHistory">
+          <h1>Level history rank</h1>
+          <div class="historyTitle">
+            <div class="historyInformation">
+              <h2>#12</h2>
+              <p>Current rank</p>
+            </div>
+            <div class="historyInformation">
+              <h2>#10</h2>
+              <p>Highest rank</p>
+            </div>
+            <div class="historyInformation">
+              <h2>#13</h2>
+              <p>Lowest rank</p>
+            </div>
+          </div>
+          <div class="historyChart">
+            <canvas id="historyChart"></canvas>
+          </div>
+        </div>
+        <div id="levelVictors" class="levelVictors">
+          <p class="victors">Victors</p>
+        </div>
+      </div>
+  </div>
+</body>
+<script type="module" src="../logo/navbar.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="level.js"></script>
+</html> 

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Geometry Dash Demon List</title>
+  <link rel="stylesheet" href="main.css">
+	<link rel="stylesheet" href="navbar.css">
+	<link rel="stylesheet" href="logo/logo.css">
+	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+	<nav class="taskBar navbar"></nav>
+    <div class="content">
+			<div class="todo">
+				<h2>Demon <span>List</span></h2>
+				<img src="images/ornament.png">
+        <div class="inputArea">
+          <input class="vsets" type="text" id="name" placeholder="Level">
+					<input class="vsets" type="text" id="difficulty" placeholder="Difficulty">
+					<input class="vsets" type="text" id="link" placeholder="Level Link">
+					<input class="vsets" type="text" id="creator" placeholder="Level creator">
+					<div class="skillSliders">
+						<div class="skillBox">
+							<div class="skillInfo">
+								<label for="ship">Ship</label>
+								<span class="skillValue">5/10</span>
+							</div>
+							<input class="sets" id="ship" type="range" min="1" max="10" value="5">
+						</div>
+						<div class="skillBox">
+							<div class="skillInfo">
+								<label for="wave">Wave</label>
+								<span class="skillValue">5/10</span>
+							</div>
+							<input class="sets" id="wave" type="range" min="1" max="10" value="5">
+						</div>
+						<div class="skillBox">
+							<div class="skillInfo">
+								<label for="flow">Flow</label>
+								<span class="skillValue">5/10</span>
+							</div>
+							<input class="sets" id="flow" type="range" min="1" max="10" value="5">
+						</div>
+						<div class="skillBox">
+							<div class="skillInfo">
+								<label for="timings">Timings</label>
+								<span class="skillValue">5/10</span>
+							</div>
+							<input class="sets" id="timings" type="range" min="1" max="10" value="5">
+						</div>
+					</div>
+					<button id="add">Add level</button>
+        </div>
+				<div class="searchArea">
+					<div class="searchBox">
+						<label>Search a level</label>
+						<input type="text" id="searchLevel" placeholder="Search levels...">
+					</div>
+					<p id="count">75 levels</p>
+				</div>
+				<div class="weeklyOptions">
+					<p class="activeSide" id="leftSide">Demon List</p>
+					<label class="listSwitchBox">
+						<input type="checkbox" class="listSwitch">
+						<span class="listSlider"></span>
+						<span class="line"></span>
+					</label>
+					<p id="rightSide">Weekly List</p>
+				</div>
+        <div class="demonList">
+					<div id="listItem"></div>
+        </div>
+    	</div>
+  	</div>
+  </div>
+	<dialog id="completionModal">
+		<form id="completionForm" class="completionForm">
+			<button type="button" id="closeModal" class="closeModal">X</button>
+			<h1>Submit completion</h1>
+			<p id="selectedLevel" class="selectedLevel">Level</p>
+			<div class="uploadBox">
+				<label for="completionImage">
+					<p>Select<br>screenshot</p>
+				</label>
+				<input type="file" id="completionImage" accept="image/png, image/jpeg, image/jpg">
+				<img id="imagePreview" class="imagePreview">
+			</div>
+			<button type="submit" class="submitCompletion">Submit</button>
+		</form>
+	</dialog>
+	<dialog id="successModal">
+    <div class="successContent">
+      <h2>Pending record sent!</h2>
+      <p>Your completion is awaiting approval.</p>
+      <svg class="shootingStar" viewBox="0 0 460 250">
+			<defs>
+				<linearGradient id="starTrail">
+					<stop offset="0%" stop-color="#35D4F5" stop-opacity="0"/>
+					<stop offset="100%" stop-color="#FFFFFF"/>
+				</linearGradient>
+				<filter id="starGlow">
+					<feGaussianBlur stdDeviation="4" result="blur"/>
+					<feMerge>
+						<feMergeNode in="blur"/>
+						<feMergeNode in="SourceGraphic"/>
+					</feMerge>
+				</filter>
+			</defs>
+			<path
+					id="starPath"
+					d="M -30 210 Q 230 -150 490 210"
+					fill="none"
+					stroke="none"
+			/><path
+					d="M -30 210 Q 230 -150 490 210"
+					fill="none"
+					stroke="url(#starTrail)"
+					stroke-width="2"
+					filter="url(#starGlow)"
+					class="starTrail"
+			/><g class="star">
+				<path d="M 0 -13 L 3 -3 L 13 0 L 3 3 L 0 13 L -3 3 L -13 0 L -3 -3 Z"
+					fill="white"
+					filter="url(#starGlow)"/>
+				<animateMotion
+					dur="2s"
+					begin="indefinite"
+					fill="freeze"
+					rotate="auto"
+					path="M -30 210 Q 230 -150 490 210"
+				/>
+				</g>
+			</svg>
+    </div>
+	</dialog>
+	<dialog id="archiveModal">
+		<h2 id="archiveLevelName"></h2>
+		<p>Do you want to archive this level?</p>
+		<div class="archiveButtons">
+			<button id="archiveLevel">Archive</button>
+			<button id="deletePermanently">Delete permanently</button>
+			<button id="cancelDelete">Cancel</button>
+		</div>
+	</dialog>
+	<script type="module" src="./logo/navbar.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

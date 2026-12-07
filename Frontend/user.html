@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+   <head>
+		<title>User Data</title>
+		<link rel="stylesheet" href="navbar.css">
+  	<link rel="stylesheet" href="user.css">
+		<link rel="stylesheet" href="logo/logo.css">
+		<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+   </head>
+   <body>
+		<div class="container">
+			<nav class="navbar taskBar"></nav>
+			<div class="data">
+				<div class="playertitle">
+					<div class="playername">
+						<h1 class="profile" id="profile">Player Profile / 001<br>
+							<span id="name">Seliculare</span>
+						</h1>
+						<p class="profile">Player statistics and performance</p>
+					</div>
+					<div class="globalrank">
+						<p id="rank">#1 Global Rank</p>
+					</div>
+				</div>
+				<div class="statistics">
+					<div class="points">
+						<p class="stattitle">TOTAL POINTS &nbsp<img src="images/trophyalt.svg"></p>
+						<h1 id="points" class="stat">4320<span class="textile"> PTS</span></h1>
+					</div>
+					<div class="completions">
+						<p class="stattitle">COMPLETED LEVELS &nbsp<img src="images/check.svg"></p>
+						<h1 id="total" class="stat">35/75<span class="textile"> LEVELS</span></h1>
+					</div>
+					<div class="hardest">
+						<p class="stattitle">HARDEST LEVEL &nbsp<img src="images/lightning.svg"></p>
+						<h1 id="hardest" class="stat">Thanatophobia</h1>
+					</div>
+				</div>
+				<div class="skillstitle">
+					<p>Skill Analysis</p>
+				</div>
+				<div class="skills">
+					<div class="skillChart">
+						<p class="analysisTitle">Player's Skills</p>
+    				<canvas id="skillsChart"></canvas>
+					</div>
+					<div class="historyChart">
+						<p class="analysisTitle">Player's Progress</p>
+						<canvas id="playerHistory"></canvas>
+					</div>
+				</div>
+			</div>
+			<div class="leaderboard">
+				<div class="filters">
+					<p>Player leaderboard</p>
+					<div class="filter">
+						<label for="timeFilter">Time Period </label>
+						<select class="filterMethod" id="timeFilter">
+							<option value="all">All time</option>
+							<option value="7">7 days</option>
+							<option value="30">30 days</option>
+						</select>
+						<label for="filterMethod">Sort by </label>
+						<select class="filterMethod" id="filterMethod">
+							<option value="points">Points</option>
+							<option value="ship">Ship</option>
+							<option value="wave">Wave</option>
+							<option value="flow">Flow</option>
+							<option value="nerve">Timings</option>
+							<option value="completions">Completions</option>
+						</select>
+					</div>
+				</div>
+				<table>
+					<tr class="labels">
+						<th>Rank</th>
+						<th>Name</th>
+						<th>Points</th>
+						<th>Ship</th>
+						<th>Wave</th>
+						<th>Flow</th>
+						<th>Timings</th>
+						<th>Completions</th>
+					</tr>
+					<tbody id="leaderboardContent"></tbody>
+				</table>
+			</div>
+		</div>
+		<script type="module" src="./logo/navbar.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   	<script type="module" src="user.js"></script>
+   </body>     
+</html>

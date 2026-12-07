@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" href="logo.css">
+		<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+	</head>
+	<body>
+	<div class="fullLogo">
+		<div class="field">
+			<div class="starBox">
+				<svg class="connections"></svg>
+			</div>
+			<svg viewbox="0 0 120 120" class="logo">
+				<defs>
+					<filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+						<feGaussianBlur stdDeviation="2" result="blur"/>
+							<feMerge>
+								<feMergeNode in="blur"/>
+								<feMergeNode in="SourceGraphic"/>
+							</feMerge>
+					</filter>
+				</defs>
+				<defs>
+					<linearGradient id="star" x1="0%", y1="0%", x2="100%", y2="100%">
+						  <stop offset="0%" stop-color="#F1F7FF"/>
+						  <stop offset="45%" stop-color="#45D9F5"/>
+						  <stop offset="100%" stop-color="#1685B5"/>
+					</linearGradient>
+				</defs>
+				<path id="orbit" d="M 60 15 A 35 42 0 1 1 60 105 A 35 42 0 1 1 60 15" fill="none" stroke="#1D2739" stroke-width="2.5"/>
+				<g class="pulse">
+					<polygon class="outerStar" points="60,10 75,45 105,60 75,75 60,110 45,75 15,60 45,45" fill="#1F3F5C" filter="url(#glow)"/>
+				</g>
+				<polygon points="60,20 70,50 95,60 70,70 60,100 50,70 25,60 50,50" fill="url(#star)"/>
+				<circle r="5" fill="#F1F7FF" stroke="#607C9A" stroke-width="1.5" filter="url(#glow)">	<animateMotion dur="10s" repeatCount="indefinite">
+						<mpath href="#orbit"/>
+					</animateMotion>
+				</circle>
+			</svg>
+		</div>
+		<div class="logoText">
+			<div class="stellarTitle">STELL<span>AR</span>
+			  	<div class="stellarRate"><span>RATE</span></div>
+		</div>
+		<script src="logo.js"></script>
+	</body>
+</html>

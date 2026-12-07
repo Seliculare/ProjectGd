@@ -1,0 +1,74 @@
+.taskBar{
+ display: flex;
+ flex-direction: row;
+ gap: 10px;
+ height: 110px;
+ width: 1100px;
+ justify-content: center;
+ align-items: center;
+ margin-bottom: 20px;
+ position: sticky;
+ top: 0;
+ z-index: 1000;
+ opacity: 90%;
+ background: #101D35CC;
+ backdrop-filter: blur(15px);
+ padding-left: 50px;
+ border-bottom-left-radius: 10px;
+ border-bottom-right-radius: 10px;
+}
+.options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+ 	height: 70px;
+  width: 180px;
+	background: linear-gradient(135deg, #244765, #192D4A);
+	box-shadow: 0 5px 25px #00000033;
+	border-radius: 12px;
+	position: relative;
+}
+.logoDiv{
+	background: none!important;
+  box-sizing: border-box;
+	height: 70px!important;
+	transform: scale(0.5);
+}
+.options p {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   box-sizing: border-box;
+}
+.options img{
+ width: 30px;
+ height: 30px;
+}
+.task{
+ display: flex;
+ border: none;
+ gap: 10px;
+ background: transparent;
+ color: #F1F7FF;
+ font-weight: bold;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ text-decoration: none;
+ font-size: 16px;
+ z-index: 2;
+}
+.flashBox{
+	position: absolute;
+	z-index: 1;
+	pointer-events: none;
+}
+.flash{
+	opacity: 0.4;
+}
+.flashBox rect{
+	stroke-dasharray: 150 350;
+	stroke-dashoffset: 150;
+	transition: stroke-dashoffset 0.5s ease-in-out;
+}

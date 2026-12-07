@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin panel</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="logo/logo.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <nav class="taskBar navbar"></nav>
+    <div class="panel">
+      <div class="panelNav">
+        <div class="panelNavTitle"><h1>ProjectGD</h1></div>
+        <div class="line"></div>
+        <button id="initial" class="navButton">Dashboard</button>
+        <button class="navButton">Pending Records</button>
+        <button class="navButton">Messages</button>
+        <button class="navButton">Users</button>
+        <button class="navButton">Bots</button>
+        <button class="navButton">Weekly</button>
+      </div>
+      <div class="panelContent">
+        <div class="pending content">
+          <div class="pendingTitle">
+            <h1>Pending Records</h1>
+            <p>Review user submissions</p>
+          </div>
+          <div class="pendingRecords"></div>
+        </div>
+        <div id="dashboard" class="dashboard content">
+          <div class="info">
+            <h1>Overall page statistics</h1>
+          </div>
+          <div class="summary">
+            <div class="summaryBox">
+              <p class="summaryTitle">Pending submissions</p>
+              <h1 id="pendingSubmissions" class="summaryValue"></h1>
+              <p class="summaryDescription">Require review</p>
+            </div>
+            <div class="summaryBox">
+              <p class="summaryTitle">Registered Players</p>
+              <h1 id="totalPlayers" class="summaryValue"></h1>
+              <p class="summaryDescription">Total accounts</p>
+            </div>
+            <div class="summaryBox">
+              <p class="summaryTitle">Unread messages</p>
+              <h1 class="summaryValue">4</h1>
+              <p class="summaryDescription">Require response</p>
+            </div>
+            <div class="summaryBox">
+              <p class="summaryTitle">Levels</p>
+              <h1 id="publishedLevels" class="summaryValue"></h1>
+              <p class="summaryDescription">Published levels</p>
+            </div>
+          </div>
+          <div class="recentBox">
+            <h1>Recent activity</h1>
+            <div class="tableRow">
+              <div class="activity">
+                <img src="images/user.png">
+                <h2>New player registered</h2>
+                <p>Player123</p>
+              </div>
+              <div class="timeline">
+                <p>20 minutes ago</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="users content">
+          <div class="usersHeader">
+            <h1>Users</h1>
+            <p>Admin panel</p>
+          </div>
+          <div class="usersOverall">
+            <div class="userCount">
+              <h2 id="userCount">1</h2>
+              <p>Total users</p>
+            </div>
+            <div class="activeUsers">
+              <h2 id="activeCount">1</h2>
+              <p>Active users</p>
+            </div>
+            <div class="bannedUsers">
+              <h2 id="bannedCount">1</h2>
+              <p>Banned users</p>
+            </div>
+          </div>
+          <div class="userPanel">
+            <input type="text" placeholder="Search by username">
+            <div class="userButtons">
+              <button id="searchAllUsers">All</button>
+              <button id="searchActiveUsers">Active</button>
+              <button id="searchBannedUsers">Banned</button>
+            </div>
+            <div class="userList">
+              <div class="userBox">
+                <h2>Username</h2>
+                <p>Active (14d)</p>
+              </div>
+              <div class="lineTwo">---</div>
+              <div class="userBox">
+                <a>User name</a>
+                <p class="inactiveUser">Status</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="weekly content">
+          <div class="weeklyHeader">
+            <h1>Weekly Management</h1>
+            <p>Manage weekly level rotations</p>
+          </div>
+          <div class="weeklyInput">
+            <h2><img src="images/calendar.svg"> Add a weekly level</h2>
+            <div class="weeklyInputs">
+              <div class="inputBox">
+                <label for="levelName">Level name</label>
+                <input id="levelName" type="text" placeholder="Enter level name">
+              </div>
+              <div class="inputBox">
+                <label for="levelCreator">Creator</label>
+                <input id="levelCreator" type="text" placeholder="Enter level creator">
+              </div>
+              <div class="inputBox">
+                <label for="levelLink">Video URL</label>
+                <input id="levelLink" type="text" placeholder="https://youtube.com/...">
+              </div>
+              <div class="inputBox">
+                <label for="levelDifficulty">Difficulty</label>
+                <input id="levelDifficulty" type="text" placeholder="Difficulty range">
+              </div>
+            </div>
+            <div class="addButtonBox">
+              <p>Schedule for</p>
+              <div class="addButtons">
+                <div class="switchingButtons">
+                  <button class="addB switchB switchingActive" id="currentWeek">Current Week</button>
+                  <button class="addB switchB" id="nextWeek">Next Week</button>
+                </div>
+                <button class="addB" id="addWeek">+ Add to X Week</button>
+              </div>
+            </div>
+          </div>
+          <div class="lineTwo"></div>
+          <div class="scheduledWeekly">
+            <div class="scheduledTitle">
+              <h3>Current Week</h3>
+              <p id="currentWeekCount">0/3</p>
+            </div>
+            <div class="weeklyList currentList">
+              <div class="lineTwo"></div>
+            </div>
+            <div class="scheduledTitle">
+              <h3>Next Week</h3>
+              <p id="nextWeekCount">0/3</p>
+            </div>
+            <div class="weeklyList nextList">No levels added</div>
+          </div>
+          <p class="disclaimer">Weekly levels do not contribute to the regular points ranking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./logo/navbar.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

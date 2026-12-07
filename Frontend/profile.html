@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="logo/logo.css">
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <title>Player Profile</title>
+</head>
+<body>
+ <div class="container">
+		<nav class="navbar taskBar"></nav>
+    <div class="content">
+      <div class="block profile">
+        <div class="info">
+          <img src="images/user.png">
+          <h1 id="name"></h1>
+          <p id="permissions"></p>
+        </div>
+        <div class="line"></div>
+        <div class="detailed">
+          <p>Account created</p>
+          <h1 id="creationDate"></h1>
+          <p>Global rank</p>
+          <h1 id="rank">#1</h1>
+          <p>Weekly completed</p>
+          <h1 id="weekly"></h1>
+        </div>
+      </div>
+      <div class="block achievementBox">
+        <div class="achievementsTitle">
+          <h1><img src="images/trophy.svg">Achievements</h1>
+          <h2>12 / 30</h2>
+          <input type="range">
+          <p>3 recently unlocked</p>
+        </div>
+        <button id="viewAchievements">View more</button>
+      </div>
+      <div class="block passwordBox">
+        <div class="passwordTitle">
+          <img src="images/lock.png"><p>Security</p>
+        </div>
+        <div class="inputBox">
+          <input id="currentPass" placeholder="Current password" type="text">
+          <input id="newPass" placeholder="New password" type="text">
+          <input id="confirmPass" placeholder="Repeat new password" type="text">
+          <button class="submit" id="change">Change password</button>
+        </div>
+      </div>
+      <div class="block sendBox">
+        <p><img src="images/message.svg">Send a message to Moderators</p>
+        <textarea placeholder="Type your message" id="message"></textarea>
+        <button class="submit">Send</button>
+      </div>
+    </div>
+    <div class="completions double">
+      <div class="completionsTitle">
+        <p class="levels">Completed levels</p>
+        <p id="count">10 levels</p>
+      </div>
+      <div class="completeBox"></div>
+    </div>
+    <div class="double pendingBox" id="pendingBox">
+      <div class="pendingTitle">
+        <h1>Pending completions</h1>
+        <p id="pendingCount">1 waiting</p>
+      </div>
+      <div class="division"></div>
+        <div id="pendingLevels"></div>
+    </div>
+  </div>
+  <dialog id="messageModal">
+    <div class="messageContent">
+      <button type="button" class="closeMessageModal">×</button>
+      <h2>Moderator message</h2>
+      <p id="moderatorMessage"></p>
+    </div>
+  </dialog>
+  <dialog id="achievementSwiper">
+    <button class="closeModal" id="closeAchievements">×</button>
+    <div class="swiper achievementSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="achievementCard">
+            <div class="achievementIcon">
+              <img src="achievements/crown.svg">
+            </div>
+            <h1>Reach top 1</h1>
+            <h2>Congrats</h2>
+            <p>Unlocked: 10.10.2026</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="achievementCard">
+            <div class="achievementIcon">
+              <img src="achievements/crown.svg">
+            </div>
+            <h1>Reach top 1</h1>
+            <h2>Congrats</h2>
+            <p>Unlocked: 10.10.2026</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="achievementCard">
+            <div class="achievementIcon">
+              <img src="achievements/crown.svg">
+            </div>
+            <h1>Reach top 1</h1>
+            <h2>Congrats</h2>
+            <p>Unlocked: 10.10.2026</p>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script type="module" src="./logo/navbar.js"></script>
+  <script type="module" src="profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+			.field{
+				position: relative;
+				width: 200px;
+				height: 200px;
+				display: flex;
+				margin-right: 10px;
+			}
+			.starBox{
+				position: absolute;
+				z-index: 2;
+				inset: 0;
+			}
+			.pulse{
+				animation: pulse 8s ease-in-out infinite;
+				transform-box: fill-box;
+				transform-origin: center;
+			}
+			@keyframes pulse{
+				0%, 40%, 100%{
+					transform: scale(1);
+					filter: brightness(1);
+				}
+				20%{
+					transform: scale(1.08);
+					filter: brightness(1);
+				}
+			}
+			.sparkle{
+				position: absolute;
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: #FFD76A;
+				box-shadow:
+					0 0 5px #FFD76A,
+					0 0 12px #FFD76A;
+				animation: sparkle 3s ease-in-out forwards;
+				filter: blur(0.5px) brightness(1);
+			}
+			@keyframes sparkle{
+				0%{
+					opacity: 0;
+					filter: blur(1px) birghtness(0.5);
+				}
+				50%{
+					opacity: 1;
+					filter: blur(0.7px) brightness(1);
+				}
+				70%{
+					opacity: 0.8;
+					filter: blur(0.8px) brightness(1.3);
+				}
+				100%{
+					opacity: 0;
+					filter: blur(1.5px) brightness(0.5);
+				}
+				.connections {
+					position: absolute;
+					inset: 0;
+					width: 100%;
+					height: 100%;
+				}
+				.connection{
+					stroke: #FFD76A;
+					stroke-width: 0.7;
+					opacity: 0.5;
+					filter: drop-shadow(0 0 3px #FFD76A);
+				}
+			}
+/* Główny napis */
+.stellarTitle {
+	font-size: 42px;
+	font-weight: 900;
+	letter-spacing: 2px;
+	background: linear-gradient(180deg, #ffffff 10%, #a8edff 55%, #00aaff 100%);
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	-webkit-text-stroke: 0.7px #36baff;
+	filter: drop-shadow(0 0 5px #009dff);
+}
+.stellarRate {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	font-size: 22px;
+	font-weight: 20px;
+	letter-spacing: 12px;
+	padding-left: 12px;
+	color: #36caff;
+	text-shadow: 0 0 8px #008cff;
+}
+.stellarRate span {
+	width: 35px;
+	height: 2px;
+	background: #00bfff;
+	box-shadow: 0 0 8px #008cff;
+}
+.fullLogo{
+	display: flex;
+   align-items: center;
+	gap: 15px;
+   width: fit-content;
+}
+.logoText{
+	margin-right: 70px;
+	margin-left: -20px;
+}

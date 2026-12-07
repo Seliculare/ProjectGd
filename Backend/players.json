@@ -1,0 +1,69 @@
+[
+  {
+    "name": "seliculare",
+    "id": 0,
+    "mail": "test@test.test",
+    "complete": [
+      {
+        "player": "Seliculare",
+        "name": "Testing",
+        "date": "2026-12-02T01:18:36.722Z",
+        "proof": "/completions/26a32262-357f-4b14-bdbb-df5bcba89411.jpg",
+        "status": "approved",
+        "type": "weekly"
+      },
+      {
+        "player": "Seliculare",
+        "name": "test",
+        "date": "2026-11-23T07:16:53.845Z",
+        "proof": "/completions/acb10f0a-1a39-4d4b-858c-654f10093846.jpg",
+        "status": "approved",
+        "type": "demon"
+      },
+      {
+        "player": "Seliculare",
+        "name": "aaaaaa",
+        "date": "2026-12-05T21:54:40.629Z",
+        "proof": "/completions/11f059fc-baac-46ac-bc0b-5022f92c4a3a.png",
+        "status": "approved",
+        "type": "demon"
+      }
+    ],
+    "pending": [],
+    "archive": [
+      {
+        "name": "test",
+        "date": "2026-11-22T13:31:13.852Z"
+      }
+    ],
+    "permissions": "admin",
+    "registerDate": "2026-12-01T02:32:05.369Z",
+    "achievements": [],
+    "favorite": [],
+    "passwordHash": "$2b$12$gAg02qG1C5r0wanskT0yKOirHkRoGqv1weEN4D2.kcTXpxjRQh6Dq"
+  },
+  {
+    "name": "lastafk",
+    "id": 1,
+    "mail": "polska@polska.pl",
+    "complete": [],
+    "pending": [],
+    "archive": [],
+    "permissions": "guest",
+    "registerDate": "2026-11-24T02:09:01.865Z",
+    "favorite": [],
+    "passwordHash": "$2b$12$BPN7wkaZGBCi9hjtvzngm.AYPjQ/j57/lIHixeRt7tiQHyt.x8gvW"
+  },
+  {
+    "name": "winch",
+    "id": 2,
+    "mail": "polska@test.pl",
+    "complete": [],
+    "pending": [],
+    "archive": [],
+    "permissions": "guest",
+    "registerDate": "2026-11-24T02:09:01.865Z",
+    "favorite": [],
+    "passwordHash": "$2b$12$MZsoXVXusuV4bFb23QlzLeYpS8d9VgNi22qzdoicy4KFQvH1XEL1a"
+  }
+]
