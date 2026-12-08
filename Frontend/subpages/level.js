@@ -1,5 +1,5 @@
-import { Comment, createPixels } from "./comments.js";
-import { players, currentPlayer, loadMe, list, loadLevels, loadPlayers } from "../data.js";
+import { createPixels } from "./comments.js";
+import { players, currentPlayer, loadMe, list, loadLevels, loadPlayers, comments, addComment, loadCommentsData, editComment, deleteComment, reaction} from "../data.js";
 await loadLevels();
 await loadMe();
 await loadPlayers();
@@ -14,16 +14,17 @@ function getYtImg(link){
 //Getting level ID
 const params = new URLSearchParams(window.location.search);
 const index = Number(params.get("id"));
+const level = list[index];
 //Displaying the level
-document.getElementById("levelName").innerHTML = list[index].name;
-const video = getYtImg(list[index].link);
-document.querySelector(".video").innerHTML = `<a href="${list[index].link}"><img src="${video}"></a>`;
+document.getElementById("levelName").innerHTML = level.name;
+const video = getYtImg(level.link);
+document.querySelector(".video").innerHTML = `<a href="${level.link}"><img src="${video}"></a>`;
 //Level information
-const date = new Date(list[index].date);
+const date = new Date(level.date);
 document.getElementById("date").innerHTML = `<div>Added on:<span>${date.toLocaleDateString("pl-PL")}</span></div>`;
 document.getElementById("points").innerHTML = `<div>Points:<span>${Math.round(250 * 0.93 ** index)}</span></div>`;
 const difficultyText = document.getElementById("levelDifficulty");
-const difficulty = list[index].difficulty;
+const difficulty = level.difficulty;
 if (difficulty < 10) {
   difficultyText.textContent = "Medium Demon";
 } else if (difficulty < 15) {
@@ -34,8 +35,8 @@ if (difficulty < 10) {
   difficultyText.textContent = "Extreme Demon";
 }
 //Creating an array of victors
-const victors = players.filter(player => player.complete.some(level => level.name === list[index].name)).map(player => {
-  const completion = player.complete.find(level => level.name === list[index].name);
+const victors = players.filter(player => player.complete.some(level => level.name === level.name)).map(player => {
+  const completion = player.complete.find(level => level.name === level.name);
   return {
     name: player.name,
     date: completion.date
@@ -60,7 +61,7 @@ victors.forEach(victor => {
   document.getElementById("levelVictors").insertAdjacentHTML("beforeend", victorRow);
 });
 /*Comment section*/
-let comments = JSON.parse(localStorage.getItem("comments")) || [];
+await loadCommentsData(level.name);
 const uwrapComments = document.getElementById("unwrapComments");
 uwrapComments.addEventListener('click', () => {
   const commentList = document.querySelector(".commentList");
@@ -82,14 +83,14 @@ const noReplyInput = `
   <div class="respondingBox">
     <h2>Share your opinion!</h2>
   </div>`
-function newComment() {
-  const playerName = players[playerId].name;
+async function newComment() {
+  const playerName = currentPlayer.name;
   const comment = document.getElementById("inputComment").value;
   let inputTitle = document.querySelector(".inputTitle");
   if(comment.length > 10) {
-    const levelName = list[index].name;
-    const addedComment = new Comment(reply, playerName, levelName, comment);
-    comments.push(addedComment);
+    const levelName = level.name;
+    await addComment(levelName, comment, reply);
+    await loadCommentsData(level.name);
     displayComments("Most liked");
     console.log(comments);
     inputError.classList.add("hidden");
@@ -134,19 +135,8 @@ function timeAgo(commentDate) {
   const months = Math.floor(days / 30);
   if (months < 12) return `${months} months ago`
 }
-function likeButtonEvent(commentId, type) {
-  const likedComment = comments.find(comment => comment.commentId == commentId);
-  if (!likedComment) return;
-  const oppositeType = type === "likes" ? "dislikes" : "likes";
-  likedComment[oppositeType] = likedComment[oppositeType].filter(
-    name => name !== currentPlayer.name);
-  if(!likedComment[type].includes(currentPlayer.name)) {
-    likedComment[type].push(currentPlayer.name);
-  } else {
-    likedComment[type] = likedComment[type].filter(name => name !== currentPlayer.name);
-  }
-}
-function updateLikeButtons(commentId) {
+async function updateLikeButtons(commentId) {
+  await loadCommentsData(level.name);
   const comment = comments.find(item => item.commentId == commentId);
   if (!comment) return;
   const likeB = document.querySelector(`.likeB[data-id="${commentId}"]`);
@@ -156,23 +146,34 @@ function updateLikeButtons(commentId) {
 }
 function addLikeButtons() {
   document.querySelectorAll(".likeB").forEach(button => {
-    button.addEventListener('click', () => {
-      const commentId = button.dataset.id;
-      likeButtonEvent(commentId, "likes");
-      updateLikeButtons(commentId);
-      button.classList.remove("animate");
-      void button.offsetWidth;
-      button.classList.add("animate");
+    button.type = "button";
+    button.addEventListener('click', async(event) => {
+      try {
+        const commentId = button.dataset.id;
+        await reaction(commentId, "likes");
+        await updateLikeButtons(commentId);
+        button.classList.remove("animate");
+        void button.offsetWidth;
+        button.classList.add("animate");
+      } catch (err) {
+        console.log(err);
+      }
     });
   });
   document.querySelectorAll(".dislikeB").forEach(button => {
-    button.addEventListener('click', () => {
-      const commentId = button.dataset.id;
-      likeButtonEvent(commentId, "dislikes");
-      updateLikeButtons(commentId);
-      button.classList.remove("animate");
-      void button.offsetWidth;
-      button.classList.add("animate");
+    button.type = "button";
+    button.addEventListener('click', async(event) => {
+      event.preventDefault();
+      try {
+        const commentId = button.dataset.id;
+        await reaction(commentId, "dislikes");
+        await updateLikeButtons(commentId);
+        button.classList.remove("animate");
+        void button.offsetWidth;
+        button.classList.add("animate");
+      } catch(err) {
+        console.log(err);
+      }
     });
   });
 }
@@ -192,23 +193,27 @@ function addCommentMenu() {
 }
 function addDeleteButtons() {
   document.querySelectorAll(".deleteComment").forEach(button => {
-    button.addEventListener('click', () => {
-      const commentId = button.dataset.id;
-      comments = comments.filter(item => item.commentId !== commentId);
-      const comment = document.querySelector(`.comment[data-id="${commentId}"]`);
-      if (!comment) return;
-      comment.classList.add("deleteComment");
-      let counter = 0;
-      const interval = setInterval(() => {
-        createPixels(comment);
-        counter++;
-        if(counter >= 50) {
-          clearInterval(interval);
-        }
-      }, 10);
-      setTimeout( () => {
-        comment.remove();     
-      }, 1000);
+    button.addEventListener('click', async() => {
+      try {
+        const commentId = button.dataset.id;
+        await deleteComment(commentId);
+        const comment = document.querySelector(`.comment[data-id="${commentId}"]`);
+        comment.classList.add("deleteComment");
+        let counter = 0;
+        const interval = setInterval(() => {
+          createPixels(comment);
+          counter++;
+          if(counter >= 50) {
+            clearInterval(interval);
+          }
+        }, 10);
+        setTimeout( () => {
+          comment.remove();
+          displayComments(sortMethod);    
+        }, 1000);
+      } catch (err) {
+        console.log(err);
+      }
     });
   });
 }
@@ -217,10 +222,14 @@ function addReplyButtons() {
   document.querySelectorAll(".replyB").forEach(button => {
     button.addEventListener('click', () => {
       reply = button.dataset.id;
-      const comment = comments.find(comment => comment.commentId === reply);
+      let comment = comments.find(comment => comment.commentId === reply);
+      while(comment && comment.parentComment !== null) {
+        reply = comment.parentComment;
+        comment = comments.find(comment => comment.commentId === reply);
+      }
       inputTitle.innerHTML = `
         <div class="respondingBox">
-          <h2>Replying to ${comment.playername}</h2>
+          <h2>Replying to ${comment.playerName}</h2>
           <p>"${comment.comment}"</p>
         </div>
         <button id="closeReply">×</button>`
@@ -228,14 +237,64 @@ function addReplyButtons() {
         inputTitle.innerHTML = noReplyInput;
         reply = null;
       });
+      inputTitle.classList.remove("inputActive");
+      void button.offsetWidth;
+      inputTitle.classList.add("inputActive");
+    });
+  });
+}
+function replaceAfterEdit(commentId, comment) {
+  const inputField = document.querySelector(".commentEditInput");
+  const paragraph = document.createElement("p");
+  paragraph.classList.add("commentArea");
+  paragraph.dataset.id = commentId;
+  paragraph.textContent = comment.comment;
+  inputField.replaceWith(paragraph);
+}
+
+function addEditButtons() {
+  document.querySelectorAll(".editComment").forEach(button => {
+    button.addEventListener('click', () => {
+      const commentId =  button.dataset.id;
+      const comment = comments.find(comment => comment.commentId === commentId);
+      const commentTextarea = document.querySelector(`.commentArea[data-id="${commentId}"]`);
+      if (!comment || !commentTextarea) return;
+      const inputField = document.createElement("input");
+      inputField.type = "text";
+			inputField.value = comment.comment;
+      inputField.classList.add("commentEditInput");
+      commentTextarea.replaceWith(inputField);
+      inputField.focus();
+      inputField.select();
+      inputField.addEventListener("keydown", async(event) => {
+        if(event.key === "Enter") {
+          const newContent = inputField.value.trim();
+          if(newContent.length < 10) {
+            inputError.classList.remove("hidden");
+            return;
+          }
+          try {
+            comment.comment = inputField.value.trim();
+            await editComment(comment);
+            replaceAfterEdit(commentId, comment);
+          } catch (err) {
+            console.log(err);
+          }
+        }
+        if(event.key === "Escape") {
+          replaceAfterEdit(commentId, comment);
+        }
+      });
     });
   });
 }
 function createComment(item, isReply) {
   const isParent = isReply === "parent" ? item.parent : item;
-  const isAuthor = isParent.playername === currentPlayer.name;
+  const isEdited = isParent.isEdited ? `<div class="isEdited">(Edited)</div>` : "";
+  const isAuthor = isParent.playerName === currentPlayer.name;
   const commentClass = isReply === "parent" ? "parentComment" : "childrenComment";
-  const actionsHTML = isAuthor ? `
+  const canManage = isAuthor || currentPlayer.permissions === "admin";
+  const actionsHTML = canManage ? `
     <div class="commentActions">
       <button class="menuDrop">⋮</button>
       <div class="actionMenu">
@@ -252,7 +311,7 @@ function createComment(item, isReply) {
       <div class="commentHeader">
         <div class="commentPlayer">
         <div class="avatarBox"><img src="../images/user.png"></div>
-        <h3>${isParent.playername.charAt(0).toUpperCase() + isParent.playername.slice(1)}</h3>
+        <h3>${isParent.playerName.charAt(0).toUpperCase() + isParent.playerName.slice(1)}</h3>${isEdited}
       </div>
       <div class="commentEdit">
         <p>${displayDate}</p>
@@ -260,7 +319,7 @@ function createComment(item, isReply) {
       </div>
     </div>
     <div class="commentContent">
-      <p>${isParent.comment}</p>
+      <p data-id="${isParent.commentId}" class="commentArea">${isParent.comment}</p>
     </div>
     <div class="commentButtons">
       <button class="likeB" data-id="${isParent.commentId}">
@@ -276,22 +335,24 @@ function createComment(item, isReply) {
   </div>`
 }
 function displayComments(method) {
-  const levelComments = comments.filter(comment => comment.levelName === list[index].name);
   const commentCount = document.getElementById("commentCount");
-  commentCount.textContent = `(${levelComments.length})`;
-  if(levelComments) {
+  commentCount.textContent = `(${comments.length})`;
+  if(comments) {
     const commentBox = document.querySelector(".commentList");
-    const parents = levelComments
+    const parents = comments
       .filter(comment => comment.parentComment === null)
       .map(parent => ({parent: parent, children: []}));
     sortComments(parents, method, true);
-    levelComments.forEach(comment => {
+    console.log(parents)
+    comments.forEach(comment => {
       if(comment.parentComment === null) {return}
       const parentIndex = parents.findIndex(item => item.parent.commentId === comment.parentComment);
       parents[parentIndex].children.push(comment);
     });
     parents.forEach(item => {
-        sortComments(item.children, method);
+        if (item.children.length > 0) {
+          sortComments(item.children, method);
+        }
     });
     commentBox.innerHTML = parents.map(item => {
       return `${createComment(item, "parent")}
@@ -303,19 +364,20 @@ function displayComments(method) {
     addCommentMenu();
     addDeleteButtons();
     addReplyButtons();
-  }                                                                                                                                   
+    addEditButtons();
+  }
 }
 displayComments(sortMethod);
 
 //History chart
 const historyChart = document.getElementById("historyChart");
-const maxRank = Math.max(...list[index].rankHistory.map(entry => entry.rank));
+const maxRank = Math.max(...level.rankHistory.map(entry => entry.rank));
 new Chart(historyChart, {
   type: "line",
   data: {
     datasets: [{
       label: "Rank over time",
-      data: list[index].rankHistory.map(rank => ({
+      data: level.rankHistory.map(rank => ({
         x: new Date(rank.date).getTime(),
         y: rank.rank + 1,
         originalRank: rank.rank

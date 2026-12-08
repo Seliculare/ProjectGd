@@ -11,7 +11,10 @@
  margin: 0;
  box-sizing: border-box;
 }
-
+::selection {
+  background: #45D9F5;
+  color: #101820;
+}
 body{
  background-image: url("../images/backgroundstats.png");
  background-repeat: no-repeat;
@@ -486,9 +489,10 @@ body{
   background: #92a4b1;
   height: 1px;
 }
-.inputTitle {
+.inputActive {
   display: flex;
   justify-content: space-between;
+  animation: showReply 0.3s ease forwards;
 }
 .inputTitle h2 {
   color: #45D9F5;
@@ -508,6 +512,15 @@ body{
   margin-right: -20px;
   margin-top: 5px;
   font-size: 20px;
+  transition: 
+    transform 0.1s,
+    color 0.1s;
+}
+#closeReply:hover {
+  transform: scale(1.05);
+}
+#closeReply:active {
+  color:azure;
 }
 .commentInput textarea {
   background: #263C4D;
@@ -517,7 +530,7 @@ body{
   height: 120px;
   color:#F1F7FF;
   font-size: 16px;
-  text-indent: 2%;
+  text-indent: 4%;
   padding-top: 10px;
   font-family: Arial, Helvetica, sans-serif;
   align-self: center;
@@ -607,4 +620,58 @@ body{
       rotate(var(--rotation))
       scale(var(--scale));
   }
+}
+@keyframes showReply {
+  from {
+    opacity: 0;
+    transfrom: translateX(-20px)
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.commentEditInput {
+  width: 100%;
+  box-sizing: border-box;
+  background: #171d26;
+  color: #e8faff;
+  border: 1px solid #45D9F5;
+  border-radius: 7px;
+  padding: 10px 13px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  box-shadow: 0 0 8px rgba(69, 217, 245, 0.12);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+  animation: editInputAppear 0.2s ease forwards;
+}
+.commentEditInput:focus {
+  background: #1c2632;
+  border-color: #75e8ff;
+  box-shadow:
+    0 0 5px rgba(69, 217, 245, 0.4),
+    0 0 12px rgba(69, 217, 245, 0.15);
+}
+.commentEditInput::selection {
+  background: rgba(69, 217, 245, 0.3);
+}
+
+@keyframes editInputAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.isEdited {
+  color:#92a4b1;
 }

@@ -1,15 +1,3 @@
-export class Comment {
-  constructor(parentComment, playername, levelName, comment) {
-    this.commentId = crypto.randomUUID();
-    this.parentComment = parentComment;
-    this.playername = playername;
-    this.comment = comment;
-    this.levelName = levelName;
-    this.date = new Date().toISOString();
-    this.likes = [];
-    this.dislikes = [];
-  }
-}
 export function createPixels(levelBox) {
   const colors = ["#45D9F5", "#1685D5", "#F1F7FF"];
   const pixel = document.createElement("div");

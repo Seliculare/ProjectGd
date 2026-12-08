@@ -1,0 +1,52 @@
+[
+  {
+    "commentId": "59d1012f-93a9-4724-9a57-35b45acc9763",
+    "parentComment": null,
+    "levelName": "LFK",
+    "comment": "HAAAA DZIAŁA KURWAAAAAAAAAA",
+    "playerName": "seliculare",
+    "playerId": 0,
+    "likes": [
+      0
+    ],
+    "dislikes": [],
+    "date": "2026-12-08T06:43:46.100Z",
+    "isEdited": false
+  },
+  {
+    "commentId": "38e30543-d7fe-4e2e-8a56-965a82a3200a",
+    "parentComment": "59d1012f-93a9-4724-9a57-35b45acc9763",
+    "levelName": "LFK",
+    "comment": "hej saawfawfawf hej hej",
+    "playerName": "seliculare",
+    "playerId": 0,
+    "likes": [],
+    "dislikes": [],
+    "date": "2026-12-08T06:44:07.806Z",
+    "isEdited": true
+  },
+  {
+    "commentId": "6570fd91-bc6a-464c-be01-f38b58ab950c",
+    "parentComment": null,
+    "levelName": "LFK",
+    "comment": "testing commenty",
+    "playerName": "seliculare",
+    "playerId": 0,
+    "likes": [],
+    "dislikes": [],
+    "date": "2026-12-08T08:55:10.237Z",
+    "isEdited": false
+  },
+  {
+    "commentId": "78313e80-ad9d-487f-8f3f-44497190bc8e",
+    "parentComment": "6570fd91-bc6a-464c-be01-f38b58ab950c",
+    "levelName": "LFK",
+    "comment": "przepraszam za NIC~!!!!",
+    "playerName": "seliculare",
+    "playerId": 0,
+    "likes": [],
+    "dislikes": [],
+    "date": "2026-12-08T08:56:10.619Z",
+    "isEdited": true
+  }
+]

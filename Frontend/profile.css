@@ -13,6 +13,10 @@ body{
  justify-content: center;
  font-family: system-ui;
 }
+::selection {
+  background: #45D9F5;
+  color: #101820;
+}
 .container{
  display: flex;
  flex-direction: column;

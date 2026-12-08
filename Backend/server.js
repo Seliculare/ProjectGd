@@ -114,11 +114,199 @@ app.get("/api/archive", (req, res) => {
     const archive = JSON.parse(fs.readFileSync(filePath, "utf8"));
     res.json(archive);
 });
+//Comments
 app.get("/api/weekly", (req, res) => {
     const filePath = path.join(__dirname, "weekly.json");
     updateWeekly();
     const weekly = JSON.parse(fs.readFileSync(filePath, "utf8"));
     res.json(weekly);
+});
+function loadComments() {
+    const filePath = path.join(__dirname, "comments.json");
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+}
+let commentsQueue = Promise.resolve();
+function updateComments(callback) {
+    const operation = commentsQueue.then(() => {
+        const comments = loadComments();
+        const result = callback(comments);
+        const filePath = path.join(__dirname, "comments.json");
+        fs.writeFileSync(filePath, JSON.stringify(comments, null, 2));
+        return result;
+    });
+    commentsQueue = operation.catch((err) => {
+        console.log(err);
+    });
+    return operation;
+}
+function saveComments(comment) {
+    return updateComments(comments => {
+        comments.push(comment);
+        return comment;
+    });
+}
+//Load comments
+app.get("/api/comments", (req, res) => {
+    const comments = loadComments();
+    res.json(comments);
+});
+//New comment
+app.post("/api/comments", authenticate, async (req, res) => {
+    try {
+        const { levelName, comment, parentComment = null } = req.body;
+        if (typeof comment !== "string" || comment.length < 10 || comment.length > 1000) {
+            return res.status(400).json({
+                message: "Invalid data type"
+            });
+        }
+        const newComment = {
+            commentId: crypto.randomUUID(),
+            parentComment: parentComment,
+            levelName: levelName.trim(),
+            comment: comment.trim(),
+            playerName: req.player.name,
+            playerId: req.player.id,
+            likes: [],
+            dislikes: [],
+            date: new Date().toISOString(),
+            isEdited: false
+        };
+        if (parentComment !== null) {
+            const comments = loadComments();
+            const parent = comments.find(item => item.commentId === parentComment);
+            if (!parent || parent.parentComment !== null || parent.levelName !== newComment.levelName) {
+                return res.status(400).json({
+                    message: "Invalid parent comment"
+                });
+            }
+        }
+        await saveComments(newComment);
+        res.status(201).json({
+            message: "Comment added",
+        });
+    } catch(err) {
+        console.error(err);
+        res.status(err.status || 500).json({
+            message: "Couldn't add the comment"
+        });
+    }
+});
+//Editing existing comment
+app.put("/api/comments/:commentId", authenticate, async(req, res) => {
+    try {
+        const {commentId} = req.params;
+        const { comment } = req.body;
+        if (typeof comment !== "string" || comment.length < 10 || comment.length > 1000) {
+            return res.status(400).json({
+                message: "Invalid data type"
+            });
+        }
+        await updateComments(comments => {
+            const index = comments.findIndex(item => item.commentId === commentId);
+            if (index === -1) {
+                const err = new Error("Comment not found");
+                err.status = 404;
+                throw err;
+            }
+            const isAuthor = String(comments[index].playerName) === String(req.player.name);
+            const isAdmin = req.player.permissions === "admin";
+            if(!isAuthor && !isAdmin) {
+                const err = new Error("No permissions");
+                err.status = 403;
+                throw err;
+            }
+            comments[index].comment = comment;
+            comments[index].isEdited = true;
+        });
+        return res.status(200).json({
+            message: "Edits saved!"
+        })
+    } catch (err) {
+        console.log(err);
+        res.status(err.status || 500).json({
+            message: err.message
+        })
+    }
+
+});
+//Deleting comment
+app.delete("/api/comments/:commentId", authenticate, async(req, res) => {
+    try {
+        const { commentId } = req.params;
+        await updateComments(comments => {
+            const target = comments.find(item => item.commentId === commentId);
+            if(!target) {
+                const err = new Error("Comment not found");
+                err.status = 404;
+                throw err;
+            }
+            const isAuthor = String(req.player.name) === String(target.playerName);
+            const isAdmin = req.player.permissions === "admin";
+            if(!isAuthor && !isAdmin) {
+                const err = new Error("Permission denied");
+                err.status = 403;
+                throw err;
+            }
+            if(target.parentComment === null) {
+                for (let i = comments.length - 1; i >= 0; i--) {
+                    if(comments[i].parentComment === target.commentId) {
+                        comments.splice(i, 1);
+                    }
+                }
+            }   
+            const index = comments.findIndex(item => item.commentId === commentId);
+            comments.splice(index, 1);
+        });
+        res.status(200).json({
+            message: "Comment deleted"
+        });
+    } catch (err) {
+        console.log(err);
+        res.status(err.status || 500).json({
+            message: err.message
+        })
+    }
+});
+//Handling likes and dislikes
+app.put("/api/comments/:commentId/reaction", authenticate, async (req, res) => {
+    try {
+        const {commentId} = req.params;
+        const {type} = req.body;
+        const allowedTypes = ["likes", "dislikes"];
+        if (!allowedTypes.includes(type)) {
+            const err = new Error("Disallowed reaction!")
+            err.status = 403;
+            throw err;
+        }
+        await updateComments(comments => {
+            const comment = comments.find(item => item.commentId === commentId);
+            if (!comment) {
+                const err = new Error("Comment not found");
+                err.status = 404;
+                throw err;
+            }
+            const playerId = req.player.id;
+            const oppositeType = type === "likes" ? "dislikes" : "likes";
+            const indexOpposite = comment[oppositeType].findIndex(id => id === playerId);
+            if(indexOpposite !== -1) {
+                comment[oppositeType].splice(indexOpposite, 1);
+            }
+            const index = comment[type].findIndex(id => id === playerId);
+            if(index !== -1) {
+                comment[type].splice(index, 1);
+            } else {
+                comment[type].push(playerId);
+            }
+        });
+        res.status(200).json({
+            message: "Reaction successful"
+        });
+    } catch (err) {
+        console.log(err);
+        res.status(err.status || 500).json({
+            message: err.message
+        })
+    }
 });
 //Receiving the avatar
 app.post("/upload", upload.single("image"), (req, res) => {
@@ -412,7 +600,12 @@ function saveWeekly(weekly) {
         JSON.stringify(weekly, null, 2)
     );
 }
-app.put("/api/weekly", (req, res) => {
+app.put("/api/weekly", authenticate, (req, res) => {
+    if(req.player.permissions !== "admin") {
+        res.status(403).json({
+            message: "Access denied"
+        });
+    }
     const weekly = req.body;
     saveWeekly(weekly);
     res.json({message: "Weekly saved successfully!"});
@@ -440,7 +633,12 @@ function saveArchive(archive) {
         JSON.stringify(archive, null, 2)
     );
 }
-app.put("/api/archive", (req, res) => {
+app.put("/api/archive", authenticate, (req, res) => {
+    if(req.player.permissions !== "admin") {
+        res.status(403).json({
+            message: "Access denied"
+        });
+    }
     const archive = req.body;
     saveArchive(archive);
     res.json({message: "Archive saved succesfully"});

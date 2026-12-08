@@ -29,6 +29,7 @@ export async function loadArchive() {
 export async function saveArchive() {
   const response = await fetch("http://localhost:3000/api/archive", {
     method: "PUT",
+    credentials: "include",
     headers: {
       "Content-type": "application/json"
     },
@@ -43,6 +44,7 @@ export async function loadWeekly() {
 export async function saveWeekly() {
   const response = await fetch("http://localhost:3000/api/weekly", {
     method: "PUT",
+    credentials: "include",
     headers: {
       "Content-type": "application/json"
     },
@@ -114,4 +116,73 @@ export async function saveAllPlayers() {
   if (!response.ok) {
     throw new Error("Failed to save players");
   }
+}
+export async function loadCommentsData(levelName) {
+  const response = await fetch("http://localhost:3000/api/comments");
+  if(!response.ok) {throw new Error("Failed to load comments")}
+  const data = await response.json();
+  comments = data.filter(item => item.levelName = levelName);
+}
+export async function addComment(levelName, comment, parentComment = null) {
+  const response = await fetch("http://localhost:3000/api/comments", {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({levelName, comment, parentComment})
+  });
+  /*if (!response.ok) {
+    throw new Error("Failed to add comment");
+  }
+  return await response.json();*/
+  if (!response.ok) {
+    const errorData = await response.text();
+
+    console.error("Status:", response.status);
+    console.error("Response:", errorData);
+
+    throw new Error("Failed to add comment");
+}
+
+return await response.json();
+}
+export async function editComment(comment) {
+  const commentId = comment.commentId;
+  const response = await fetch(`http://localhost:3000/api/comments/${commentId}`, {
+    method: "PUT",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({comment: comment.comment})
+  });
+  if (!response.ok) {
+    throw new Error("Failed to edit comment");
+  }
+  return await response.json();
+}
+export async function deleteComment(commentId) {
+  const response = await fetch(`http://localhost:3000/api/comments/${commentId}`, {
+    method: "DELETE",
+    credentials: "include"
+  });
+  if (!response.ok) {
+    throw new Error("Failed to delete comment");
+  }
+  return await response.json();
+}
+export async function reaction(commentId, type) {
+  const response = await fetch(`http://localhost:3000/api/comments/${commentId}/reaction`, {
+    method: "PUT",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({type: type})
+  });
+  if(!response.ok) {
+    throw new Error("Failed to react");
+  }
+  return await response.json();
 }
