@@ -29,7 +29,15 @@
         "type": "demon"
       }
     ],
-    "pending": [],
+    "pending": [
+      {
+        "name": "testing",
+        "date": "2026-12-08T23:28:30.750Z",
+        "proof": "/completions/011e163c-e36d-4c5e-8135-1792932ee1a1.png",
+        "status": "pending",
+        "type": "demon"
+      }
+    ],
     "archive": [
       {
         "name": "test",
@@ -38,9 +46,19 @@
     ],
     "permissions": "admin",
     "registerDate": "2026-12-01T02:32:05.369Z",
-    "achievements": [],
+    "achievements": [
+      {
+        "name": "First steps",
+        "date": "2026-12-10T15:15:26.019Z"
+      },
+      {
+        "name": "The champion",
+        "date": "2026-12-10T15:15:26.019Z"
+      }
+    ],
     "favorite": [],
-    "passwordHash": "$2b$12$gAg02qG1C5r0wanskT0yKOirHkRoGqv1weEN4D2.kcTXpxjRQh6Dq"
+    "passwordHash": "$2b$12$gAg02qG1C5r0wanskT0yKOirHkRoGqv1weEN4D2.kcTXpxjRQh6Dq",
+    "authVersion": 0
   },
   {
     "name": "lastafk",
@@ -52,7 +70,8 @@
     "permissions": "guest",
     "registerDate": "2026-11-24T02:09:01.865Z",
     "favorite": [],
-    "passwordHash": "$2b$12$BPN7wkaZGBCi9hjtvzngm.AYPjQ/j57/lIHixeRt7tiQHyt.x8gvW"
+    "passwordHash": "$2b$12$BPN7wkaZGBCi9hjtvzngm.AYPjQ/j57/lIHixeRt7tiQHyt.x8gvW",
+    "authVersion": 0
   },
   {
     "name": "winch",
@@ -64,6 +83,7 @@
     "permissions": "guest",
     "registerDate": "2026-11-24T02:09:01.865Z",
     "favorite": [],
-    "passwordHash": "$2b$12$MZsoXVXusuV4bFb23QlzLeYpS8d9VgNi22qzdoicy4KFQvH1XEL1a"
+    "passwordHash": "$2b$12$MZsoXVXusuV4bFb23QlzLeYpS8d9VgNi22qzdoicy4KFQvH1XEL1a",
+    "authVersion": 0
   }
 ]

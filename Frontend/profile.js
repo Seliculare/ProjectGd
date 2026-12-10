@@ -1,4 +1,4 @@
-import { currentPlayer, loadMe, loadPlayers, savePlayer } from "./data.js";
+import { currentPlayer, loadMe, loadPlayers, savePlayer, changePassword, logout } from "./data.js";
 import { achievements, achievementCheck } from "./subpages/achievements.js";
 await loadMe();
 await loadPlayers();
@@ -9,6 +9,26 @@ document.getElementById("permissions").textContent = currentPlayer.permissions.c
 const weekly = currentPlayer.complete.filter(completion => completion.type === "weekly");
 document.getElementById("weekly").textContent = weekly.length;
 //Box 2
+async function checkAchievements() {
+  achievementCheck(currentPlayer);
+  await savePlayer();
+}
+checkAchievements();
+//progress bar for achievements
+const achievementCount = achievements.length;
+const playerAchievementCount = currentPlayer.achievements.length;
+const progressBar = document.getElementById("achievementProgress");
+progressBar.max = achievementCount;
+progressBar.value = playerAchievementCount;
+document.getElementById("achievementCount").textContent = `${playerAchievementCount} / ${achievementCount}`
+//Recently unlocked achievements
+const sevenDaysAgo = new Date();
+sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+const recentAchievements = currentPlayer.achievements.filter(item => {
+  return new Date(item.date) > sevenDaysAgo;
+});
+document.getElementById("recentAchievements").textContent = `${recentAchievements.length} recently unlocked`;
+//Achievements modal window
 const achievementsModal = document.getElementById("achievementSwiper");
 const swiper = new Swiper(".achievementSwiper", {
     effect: "coverflow",
@@ -42,36 +62,41 @@ closeButton.addEventListener("click", () => {
 });
 const achievementBox = document.querySelector(".swiper-wrapper");
 achievementBox.innerHTML = achievements.map(achievement => {
+  const isUnlocked = currentPlayer.achievements.find(item => item.name === achievement.name);
   return `<div class="swiper-slide">
-    <div class="achievementCard">
+    <div class="achievementCard ${isUnlocked ? "unlocked" : "locked"}">
       <div class="achievementIcon">
         <img src="${achievement.img}">
       </div>
       <h1>${achievement.name}</h1>
       <h2>${achievement.description}</h2>
-      <p>Unlocked: 10.10.2026</p>
+      <p>${isUnlocked ? new Date(isUnlocked.date).toLocaleDateString("pl-PL") : "Locked"}</p>
     </div>
   </div>`
 }).join("");
 //Box 3
-document.getElementById("change").addEventListener('click', () => {
+document.getElementById("change").addEventListener('click', async() => {
   const oldPassword = document.getElementById("currentPass");
   const newPassword = document.getElementById("newPass");
   const confirmPassword = document.getElementById("confirmPass");
   if(currentPlayer.password === oldPassword.value) {
     if(newPassword.value === confirmPassword.value) {
-      currentPlayer.password = newPassword.value;
-      oldPassword.value = "";
-      newPassword.value = "";
-      confirmPassword.value = "";
-      localStorage.setItem("players", JSON.stringify(players));
+      try {
+        await changePassword(String(oldPassword), String(newPassword));
+        oldPassword.value = "";
+        newPassword.value = "";
+        confirmPassword.value = "";
+      } catch(err) {
+        console.log(err);
+      }
     } else {
-      alert("Password doesn't match!")
+      alert("New password doesn't match!")
       confirmPassword.value = "";
     }
   } else {
-    alert("Incorrect password!");
+    alert("Incorrect old password!");
     oldPassword.value = "";
+    newPassword.value = "";
   }
 });
 //Box 5
@@ -158,3 +183,12 @@ function displayPending() {
   });
 }
 displayPending();
+//Logout
+document.getElementById("logoutB").addEventListener('click', async() => {
+  try {
+    await logout();
+    window.location.href = "landing.html";
+  } catch (err) {
+    console.log("Servers are down :/")
+  }
+})

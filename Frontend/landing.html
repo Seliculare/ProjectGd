@@ -16,73 +16,170 @@
     		<span class="modeButton">Login</span>
 			</button>
 		</nav>
-		<div class="hero">
-			<p>&#128964 A COMMUNITY FOR EVERY PLAYER &#128964</p>
-			<h1>START SMALL</h1>
-			<h2>DREAM BIG</h2>
-		</div>
-		<div class="page">
-			<div class="loaded">
-				<p>Create your account</p>
-				<div class="titleLine"></div>
-				<div class="icon">
-					<img src="images/user.png">
+		<div class="placeholder"></div>
+		<section class="roadmapSection">
+			<div class="roadmap">
+				<div class="roadTitle">
+					<h1>Discover StellarRate</h1>
+					<p>A place to explore, compete and track your progress</p>
 				</div>
-				<input id="registerName" type="text" placeholder="Name">
-				<div class="icon">
-					<img src="images/mail.svg">
+				<div class="roadContent">
+					<svg class="roadmapLines" viewBox="0 0 1000 1200"
+					preserveAspectRatio="xMidYMid meet">
+						<path class="mainLine" d="M500 0 V1200"/>
+						<path style="--order: 1" class="branch" d="M500 90 Q500 120 470 120 H330"/>
+						<circle class="branchPoint" r="10" cx="500" cy="110"/>
+						<path style="--order: 2" class="branch" d="M500 330 Q500 360 540 360 H670"/>
+						<circle class="branchPoint" r="10" cx="500" cy="350"/>
+						<path style="--order: 3" class="branch" d="M500 570 Q500 600 470 600 H330"/>
+						<circle class="branchPoint" r="10" cx="500" cy="590"/>
+						<path style="--order: 4" class="branch" d="M500 810 Q500 840 540 840 H670"/>
+						<circle class="branchPoint" r="10" cx="500" cy="830"/>
+						<path style="--order: 5" class="branch" d="M500 1050 Q500 1080 470 1080 H330"/>
+						<circle class="branchPoint" r="10" cx="500" cy="1070"/>
+					</svg>
+					<div class="roadCard left">
+						<h1>Individual goals</h1>
+						<p>Explore ranked levels and set your own goal that matches your skill level.</p>
+					</div>
+					<div class="roadCard right">
+						<h1>Player Statistics</h1>
+						<p>Track your progress, achievements, history and records.</p>
+					</div>
+					<div class="roadCard left">
+						<h1>StellarMod</h1>
+						<p>Send data from your sessions for a better progression insight.</p>
+					</div>
+					<div class="roadCard right">
+						<h1>Community</h1>
+						<p>Share your opinions and discuss levels.</p>
+					</div>
+					<div class="roadCard left">
+						<h1>Weekly Rankings</h1>
+						<p>Follow weekly changes to discover trending levels.</p>
+					</div>
 				</div>
-				<input id="registerMail" type="text" placeholder="E-mail">
-				<div class="icon">
-					<img src="images/lock.png">
-				</div>
-				<input id="registerPass" type="password" placeholder="Password">
-				<div class="passwordRules">
-					<img src="images/rules.svg" alt="Password rules">
-					<div class="passwordTooltip">
-        		<ul>
-							<li>At least one digit</li>
-							<li>At least one uppercase letter</li>
-							<li>At least one special character</li>
-							<li>Minimum 8 characters</li>
-						</ul>
-    			</div>
-				</div>
-				<button id="registerB">Register</button>
 			</div>
-			<div id="forIncorrect" class="hidden loaded">
-				<p>Load your account</p>
-				<div class="titleLine"></div>
-				<div class="icon">
-					<img src="images/user.png">
+			<div class="scroll">
+				<p>Scroll down </p>
+				<img src="images/downarrow.svg">
+			</div>
+		</section>
+		<section class="accountSection">
+		<div class="accountContent">
+			<div class="page">
+				<div class="loaded">
+					<div class="loadedContent">
+						<p>Create your account</p>
+						<div class="titleLine"></div>
+						<div class="icon">
+							<img src="images/user.png">
+						</div>
+						<input id="registerName" type="text" placeholder="Name">
+						<div class="icon">
+							<img src="images/mail.svg">
+						</div>
+						<input id="registerMail" type="text" placeholder="E-mail">
+						<div class="icon">
+							<img src="images/lock.png">
+						</div>
+						<input id="registerPass" type="password" placeholder="Password">
+						<div class="passwordRules">
+							<img src="images/rules.svg" alt="Password rules">
+							<div class="passwordTooltip">
+								<ul>
+									<li>At least one digit</li>
+									<li>At least one uppercase letter</li>
+									<li>At least one special character</li>
+									<li>Minimum 8 characters</li>
+								</ul>
+							</div>
+						</div>
+						<div class="passwordRequirements">
+							<div class="requirement">
+								<img id="length" src="images/tick.png">
+								<span>8+ chars</span>
+							</div>
+							<div class="requirement">
+								<img id="capital" src="images/tick.png">
+								<span>A-Z</span>
+							</div>
+							<div class="requirement">
+								<img id="number" src="images/tick.png">
+								<span>0-9</span>
+							</div>
+							<div class="requirement">
+								<img id="special" src="images/tick.png">
+								<span>!@#$</span>
+							</div>
+						</div>
+						<button id="registerB">Register</button>
+					</div>
+					<div class="registerTitle">
+						<div class="message">
+							<p><span>&#128964</span>A COMMUNITY FOR CASUAL PLAYERS <span>&#128964</span></p>
+							<h1>START SMALL</h1>
+							<h2 class="dream">DREAM BIG</h2>
+						</div>
+						<img class="mountains" src="images/mountains.svg">
+					</div>
 				</div>
-				<input id="loginName" type="text" placeholder="Name">
-				<div class="icon">
-					<img src="images/lock.png">
+				<div class="loaded hidden">
+					<div class="loadedContent" id="forIncorrect">
+						<p>Load your account</p>
+						<div class="titleLine"></div>
+						<div class="icon">
+							<img src="images/user.png">
+						</div>
+						<input id="loginName" type="text" placeholder="Name">
+						<div class="icon">
+							<img src="images/lock.png">
+						</div>
+						<input id="loginPass" type="password" placeholder="Password">
+						<button id="loginB">Login</button>
+						<p class="incorrect"></p>
+					</div>
+					<div class="registerTitle">
+						<div class="message">
+							<p><span>&#128964</span>A COMMUNITY FOR CASUAL PLAYERS<span>&#128964</span></p>
+							<h1>START SMALL</h1>
+							<h2>DREAM BIG</h2>
+						</div>
+						<img class="mountains" src="images/mountains.svg">
+					</div>
 				</div>
-				<input id="loginPass" type="password" placeholder="Password">
-				<button id="loginB">Login</button>
 			</div>
-		</div>
-		<div class="feature">
-			<div class="card">
-				<p><img src="images/trophy.svg"><br>
-				RANKED LEVELS<br>
-				<span>Earn points.</span></p>
+			<div class="feature">
+				<div class="card">
+					<p><img src="images/trophy.svg"><br>
+					RANKED LEVELS<br>
+					<span class="dream">Earn points.</span></p>
+				</div>
+				<div class="card">
+					<p><img src="images/useralt.svg"><br>
+						PLAYER PROFILES<br>
+						<span class="dream">Show your progress.</span>
+					</p>
+				</div>
+				<div class="card">
+					<p><img src="images/community.svg"><br>
+						COMMUNITY<br>
+						<span class="dream">Compete together.</span>
+					</p>
+				</div>
 			</div>
-			<div class="card">
-				<p><img src="images/useralt.svg"><br>
-					PLAYER PROFILES<br>
-					<span>Show your progress.</span>
-				</p>
 			</div>
-			<div class="card">
-				<p><img src="images/community.svg"><br>
-					COMMUNITY<br>
-					<span>Compete together.</span>
-				</p>
-			</div>
-		</div>
+		</section>
+	</div>
+	<div class="successOverlay hidden" id="successModal">
+    <div class="successBox">
+      <div class="successIcon">
+        <img src="images/tick.png">
+      </div>
+      <h2>Registration successful!</h2>
+      <p>Proceed to login.</p>
+      <button id="successContinue">Continue</button>
+    </div>
 	</div>
 	</body>
 	<script type="module" src="./logo/logo.js"></script>

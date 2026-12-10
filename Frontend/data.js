@@ -73,12 +73,12 @@ export async function savePlayer() {
       "Content-type": "application/json"
     },
     body: JSON.stringify({
-            complete: currentPlayer.complete,
-            pending: currentPlayer.pending,
-            archive: currentPlayer.archive,
-            favorite: currentPlayer.favorite,
-            achievements: currentPlayer.achievements
-        })
+      complete: currentPlayer.complete,
+      pending: currentPlayer.pending,
+      archive: currentPlayer.archive,
+      favorite: currentPlayer.favorite,
+      achievements: currentPlayer.achievements
+    })
   });
 }
 export async function register(name, mail, password) {
@@ -102,7 +102,7 @@ export async function login(name, password) {
     body: JSON.stringify({name, password}),
   });
   const data = await response.json();
-  return data;
+  return data.message;
 }
 export async function saveAllPlayers() {
   const response = await fetch("http://localhost:3000/api/saveAllPlayers", {
@@ -132,19 +132,9 @@ export async function addComment(levelName, comment, parentComment = null) {
     },
     body: JSON.stringify({levelName, comment, parentComment})
   });
-  /*if (!response.ok) {
-    throw new Error("Failed to add comment");
-  }
-  return await response.json();*/
   if (!response.ok) {
-    const errorData = await response.text();
-
-    console.error("Status:", response.status);
-    console.error("Response:", errorData);
-
     throw new Error("Failed to add comment");
 }
-
 return await response.json();
 }
 export async function editComment(comment) {
@@ -184,5 +174,27 @@ export async function reaction(commentId, type) {
   if(!response.ok) {
     throw new Error("Failed to react");
   }
+  return await response.json();
+}
+export async function changePassword(oldPassword, newPassword, playerName = null) {
+  const response = await fetch("http://localhost:3000/api/changePassword", {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({oldPassword: oldPassword, newPassword: newPassword, playerName: playerName})
+  });
+  const data = await response.json();
+  if(!response.ok) {
+    throw new Error(data.message || "Failed to change password");
+  }
+  return data;
+}
+export async function logout() {
+  const response = await fetch("http://localhost:3000/api/logout", {
+    method: "POST",
+    credentials: "include"
+  });
   return await response.json();
 }

@@ -1,7 +1,4 @@
-import { players, currentPlayer, loadMe, loadPlayers, savePlayer, saveAllPlayers } from "./data.js";
-import { list, loadLevels, saveLevels } from "./data.js";
-import { archive, loadArchive, saveArchive } from "./data.js";
-import { weeklyLevels, loadWeekly } from "./data.js";
+import { players, currentPlayer, loadMe, loadPlayers, savePlayer, saveAllPlayers, list, loadLevels, saveLevels, archive, loadArchive, saveArchive, weeklyLevels, loadWeekly } from "./data.js";
 await loadLevels();
 await loadArchive();
 await loadWeekly();
@@ -34,7 +31,7 @@ function saveRankHistory(difficulty) {
 }
 function countAbove(difficulty) {
     return list.filter(
-        level => Number(level.difficulty) > Number(difficulty)
+        level => Number(level.difficulty) 	> Number(difficulty)
     ).length;
 }
 document.getElementById("add").addEventListener('click', async () => {
@@ -123,7 +120,7 @@ function renderLevel(level, index) {
 //Loading the list on page
 function loadList(array, arrayType) {
 	sortList();
-	document.getElementById("count").innerHTML = `${array.length} levels`;
+	document.getElementById("count").textContent = `${array.length} levels`;
  	document.getElementById("listItem").innerHTML =
   	array.map((level, index) => 
 			renderLevel(level, index)).join("");
@@ -362,7 +359,6 @@ completionForm.addEventListener("submit", async (event) => {
 		// Reading JSON response
     const result = await response.json();
 		// Saving completion
-		console.log("Before push:", currentPlayer.pending);
   	currentPlayer.pending.push({
       name: levelName,
       date: new Date().toISOString(),

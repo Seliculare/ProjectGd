@@ -30,9 +30,9 @@
       <div class="block achievementBox">
         <div class="achievementsTitle">
           <h1><img src="images/trophy.svg">Achievements</h1>
-          <h2>12 / 30</h2>
-          <input type="range">
-          <p>3 recently unlocked</p>
+          <h2 id="achievementCount">12 / 30</h2>
+          <progress id="achievementProgress" value="0" max="18"></progress>
+          <p id="recentAchievements">3 recently unlocked</p>
         </div>
         <button id="viewAchievements">View more</button>
       </div>
@@ -67,6 +67,9 @@
       </div>
       <div class="division"></div>
         <div id="pendingLevels"></div>
+    </div>
+    <div>
+      <button id="logoutB">Logout</button>
     </div>
   </div>
   <dialog id="messageModal">

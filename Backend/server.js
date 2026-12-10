@@ -6,13 +6,24 @@ const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
+const rateLimit = require("express-rate-limit");
 const bcrypt = require("bcryptjs");
+const generator = require("generate-password");
 const session = require("express-session");
 const { achievements } = require("../Frontend/subpages/achievements");
 
 const app = express();
 const PORT = 3000;
 
+const passwordLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, //15 minutes
+    limit: 5,
+    message: {
+        message: "Too many attempts. Try again in 15 minutes"
+    },
+    standardHeaders: true,
+    legacyHeaders: false
+});
 //Avatar photo folder
 const uploadsFolder = path.join(__dirname, "uploads");
 if (!fs.existsSync(uploadsFolder)) {
@@ -440,7 +451,7 @@ app.post("/api/login", async (req, res) => {
             });
         }
         req.session.playerId = player.id;
-        console.log(req.session.playerId);
+        req.session.authVersion = player.authVersion ?? 0;
         req.session.save((err) => {
             if(err) {
                 return res.status(500).json({
@@ -458,7 +469,7 @@ function authenticate(req, res, next) {
         return res.status(401).json({
             message: "You must be logged in"
         });
-    }
+    }   
     const players = loadPlayers();
     const player = players.find(user => user.id === req.session.playerId);
     if(!player) {
@@ -466,6 +477,11 @@ function authenticate(req, res, next) {
             message: "Player not found"
         });
     }
+    if (req.session.authVersion !== (player.authVersion ?? 0)) {
+        return res.status(401).json({
+            message: "Session expired. Please log in again."
+         });
+     }
     req.player = player;
     next();
 }
@@ -496,6 +512,61 @@ app.get("/api/players", authenticate, (req, res) => {
     const publicPlayers = players.map(player => getPublicPlayer(player));;
     return res.status(200).json(publicPlayers);
 });
+app.post("/api/changePassword", authenticate, passwordLimiter, async(req, res) => {
+    const {oldPassword, newPassword, playerName} = req.body;
+    const players = loadPlayers();
+    if(!playerName) {
+        if(typeof oldPassword !== "string" || typeof newPassword !== "string") {
+            return res.status(400).json({
+                message: "Invalid data type!"
+            });
+        }
+        const player = players.find(player => player.id === req.player.id);
+        if(!player) {
+            return res.status(404).json({
+                message: "Couldn't find the player"
+            });
+        }
+        const passwordMatches = await bcrypt.compare(oldPassword, player.passwordHash);
+        if(passwordMatches) {
+            const newPasswordHash = await bcrypt.hash(newPassword, 12);
+            player.passwordHash = newPasswordHash;
+            player.authVersion = (player.authVersion ?? 0) + 1;
+            savePlayers(players);
+            return res.status(200).json({
+                message: "Password changed!"
+            });
+        } else {
+            return res.status(400).json({
+                message: "Old password doesn't match"
+            });
+        }
+    } else if(req.player.permissions === "admin" && typeof playerName === "string") {
+        const generatePassword = generator.generate({
+            length: 10,
+            numbers: true,
+            symbols: true
+        });
+        const player = players.find(player => player.name === playerName);
+        if (!player) {
+            return res.status(404).json({
+                message: "Player not found"
+            });
+        }
+        player.authVersion = (player.authVersion ?? 0) + 1;
+        const newPasswordHash = await bcrypt.hash(generatePassword, 12);
+        player.passwordHash = newPasswordHash;
+        savePlayers(players);
+        return res.status(200).json({
+            message: "Password reset!",
+            body: generatePassword
+        });
+    } else {
+        res.status(403).json({
+            message: "Invalid permissions"
+        });
+    }
+});
 app.post("/api/logout", (req, res) => {
     req.session.destroy((err) => {
         if (err) {
@@ -503,7 +574,9 @@ app.post("/api/logout", (req, res) => {
                 message: "Logout failed"
             });
         }
-        res.clearCookie("connect.sid");
+        res.clearCookie("connect.sid", {
+            path: "/"
+        });
         res.status(200).json({
             message: "Logout successful"
         });

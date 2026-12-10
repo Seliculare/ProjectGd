@@ -28,6 +28,10 @@
       {
         "date": "2026-12-05T18:23:13.566Z",
         "rank": 2
+      },
+      {
+        "date": "2026-12-08T23:29:50.703Z",
+        "rank": 0
       }
     ]
   },
@@ -84,6 +88,30 @@
       {
         "date": "2026-12-02T08:49:08.839Z",
         "rank": 4
+      }
+    ]
+  },
+  {
+    "name": "Level",
+    "difficulty": "15",
+    "link": "https://youtu.be/dfPDvxSoJiQ?si=WRnfIW-fI7J00tMJ",
+    "creator": "afwfawfa",
+    "skills": {
+      "ship": "7",
+      "wave": "2",
+      "flow": "9",
+      "timings": "4"
+    },
+    "date": "2026-12-08T23:22:53.146Z",
+    "type": "demon",
+    "rankHistory": [
+      {
+        "date": "2026-12-08T23:22:53.146Z",
+        "rank": 2
+      },
+      {
+        "date": "2026-12-08T23:22:53.146Z",
+        "rank": 5
       }
     ]
   },
@@ -188,6 +216,10 @@
       {
         "date": "2026-12-02T08:49:08.839Z",
         "rank": 6
+      },
+      {
+        "date": "2026-12-08T23:22:53.146Z",
+        "rank": 4
       }
     ]
   }

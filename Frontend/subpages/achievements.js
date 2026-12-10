@@ -70,7 +70,7 @@ export const achievements = [
   {
     name: "Active voice",
     img: "achievements/comment-bronze.svg",
-    description: "Left 10 comments!"
+    description: "Left 15 comments!"
   },
   {
     name: "Helpful contributor",
@@ -93,9 +93,9 @@ export const achievements = [
     description: "Active 30 days in a row!"
   }
 ];
-export function achievementCheck(player) {
+export function achievementCheck(checkedPlayer) {
   const achievementsTotal = [];
-  const totalCompletions = player.complete.filter(
+  const totalCompletions = checkedPlayer.complete.filter(
     completion => completion.type === "demon"
   ).length;
   // 0, 1, 2, 3 total completions
@@ -107,10 +107,10 @@ export function achievementCheck(player) {
   });
   //4, 16 hardest ranking
   const hardestThreshold = [{hardest: 0, achievement: 4}, {hardest: 9, achievement: 16}];
-  const hardestIndex = list.findIndex(level => player.complete.some(completion => completion.name === level.name));
+  const hardestIndex = list.findIndex(level => checkedPlayer.complete.some(completion => completion.name === level.name));
   if(hardestIndex !== -1) {
     hardestThreshold.forEach(element => {
-      if(element.hardest >= hardestIndex) {
+      if(element.hardest <= hardestIndex) {
         achievementsTotal.push(element.achievement);
       }
     });
@@ -118,7 +118,7 @@ export function achievementCheck(player) {
   //5, 6 completions in one day
   const sameDayAchievements = [{total: 2, achievement: 5}, {total: 3, achievement: 6}];
   const sameDay = new Map();
-  player.complete.forEach(completion => {
+  checkedPlayer.complete.forEach(completion => {
     const dateDay = completion.date.split("T")[0];
     sameDay.set(dateDay, (sameDay.get(dateDay) || 0) + 1);
   });
@@ -136,7 +136,7 @@ export function achievementCheck(player) {
     return {name: player.name, points: points};
   });
   playersByPoints.sort((a, b) => b.points - a. points);
-  const meRank = playersByPoints.findIndex(player => player.name === currentPlayer.name);
+  const meRank = playersByPoints.findIndex(player => player.name === checkedPlayer.name);
   rankAchievements.forEach(item => {
     if(players.length > item.rank && meRank + 1 <= item.rank && meRank !== -1) {
       achievementsTotal.push(item.achievement);
@@ -145,7 +145,7 @@ export function achievementCheck(player) {
   //13 total comments
   const commentAchievement = {achievement: 13, comments: 15};
   const playerComments = comments
-  .filter(comment => comment.name === currentPlayer.name)
+  .filter(comment => comment.name === checkedPlayer.name)
   .map(comment => comment.likes)
   if (playerComments.length >= commentAchievement.comments) {
     achievementsTotal.push(commentAchievement.achievement);
@@ -160,10 +160,14 @@ export function achievementCheck(player) {
   });
   //17 active 30 days in a row
   //Comparsion
-  achievementsTotal.forEach(achievement => {
-    if (!currentPlayer.achievements.includes(achievement)) {
-      currentPlayer.achievements.push(achievement);
+  achievementsTotal.map(index => {
+    const achievement = achievements[index];
+    const unlockedAchievement = checkedPlayer.achievements.some(item => item.name === achievement.name);
+    if (!unlockedAchievement) {
+      checkedPlayer.achievements.push({
+        name: achievement.name,
+        date: new Date().toISOString()
+      });
     }
   });
 }
-
